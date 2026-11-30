@@ -1,0 +1,16 @@
+# Spec of fileforge as of 11/30/26
+# This spec is meant for carapace parsing for cli args
+name: fileforge
+description: thing
+flags:
+  -i, --input=: File path of input (with type suffix)
+  -o, --ouput=: File path of ouput (with type suffix)
+  --formatted?: Output file keeps supported formatting
+  --asset?: Capture PDF assets when applicable
+  -t, --template?: File path of LaTeX template
+  -T, --tools-dir?: Directory containing external tool binaries
+  --pdf-engine?: LaTeX engine for PDF output (default to pdflatex)
+completion:
+  flag:
+    optarg: ["fileforge -i ./some-file.tex -o ./some-output-format.txt", "fileforge -i ./some-file.tex -o ./some-output-format.md --formatted"]
+    value: ["$files"]
